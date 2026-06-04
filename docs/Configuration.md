@@ -260,6 +260,38 @@ You can also programmatically retrieve the `aws:userid` for currently available 
 A complete breakdown can be found in the IAM User Guide's
 [Reference on Policy Variables](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_variables.html#policy-vars-infotouse).
 
+### AWS MSK IAM Example
+
+[Amazon MSK](https://aws.amazon.com/msk/) clusters with
+[IAM access control](https://docs.aws.amazon.com/msk/latest/developerguide/iam-access-control.html)
+use the `AWS_MSK_IAM` SASL mechanism, which signs the authentication payload with
+[AWS Signature Version 4](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html).
+
+```javascript
+new Kafka({
+  clientId: 'my-app',
+  brokers: ['b-1.mycluster.abc123.c2.kafka.us-east-1.amazonaws.com:9098'],
+  ssl: true,
+  sasl: {
+    mechanism: 'aws_msk_iam',
+    region: 'us-east-1',
+    // Optional: assume an IAM role instead of using the default credential provider chain
+    roleArn: 'arn:aws:iam::123456789012:role/msk-access',
+  },
+})
+```
+
+Credentials are resolved through the
+[AWS SDK default credential provider chain](https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/setting-credentials-node.html)
+(environment variables, shared config files, EC2/ECS instance metadata, IRSA, etc.). When `roleArn`
+is provided, the role is assumed via temporary credentials instead.
+
+This mechanism requires the following optional peer dependencies to be installed:
+
+```sh
+npm install @aws-crypto/sha256-js @aws-sdk/client-sts @aws-sdk/credential-provider-node @aws-sdk/credential-providers @smithy/signature-v4
+```
+
 ### Use Encrypted Protocols
 
 It is **highly recommended** that you use SSL for encryption when using `PLAIN` or `AWS`,

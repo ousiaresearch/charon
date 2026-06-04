@@ -43,17 +43,29 @@ const kafka = new Kafka({
     password: 'testtest',
   },
   logCreator: (logLevel: logLevel) => (entry: LogEntry) => {
-    Date.parse(entry.log.timestamp);
+    Date.parse(entry.log.timestamp)
   },
 })
 
 kafka.logger().error('Instantiated KafkaJS')
 
+// AWS MSK IAM SASL mechanism
+new Kafka({
+  brokers: [`${host}:9098`],
+  clientId: 'example-msk-iam',
+  ssl: true,
+  sasl: {
+    mechanism: 'aws_msk_iam',
+    region: 'us-east-1',
+    roleArn: 'arn:aws:iam::123456789012:role/msk-access',
+  },
+})
+
 // CONSUMER
 const consumer = kafka.consumer({ groupId: 'test-group' })
 consumer.logger().info('Instantiated logger', { groupId: 'test-group' })
 
-let removeListener = consumer.on(consumer.events.HEARTBEAT, e =>
+let removeListener = consumer.on(consumer.events.HEARTBEAT, (e) =>
   console.log(`heartbeat at ${e.timestamp}`)
 )
 removeListener()
@@ -120,7 +132,7 @@ runConsumer().catch(console.error)
 const producer = kafka.producer({ allowAutoTopicCreation: true })
 producer.logger().debug('Instantiated producer')
 
-removeListener = producer.on(producer.events.CONNECT, e =>
+removeListener = producer.on(producer.events.CONNECT, (e) =>
   console.log(`Producer connect at ${e.timestamp}`)
 )
 removeListener()
@@ -138,7 +150,7 @@ const sendMessage = () => {
       compression: CompressionTypes.GZIP,
       messages: Array(getRandomNumber())
         .fill(0)
-        .map(_ => createMessage(getRandomNumber())),
+        .map((_) => createMessage(getRandomNumber())),
     })
     .then(console.log)
     .catch(console.error)
@@ -156,7 +168,9 @@ runProducer().catch(console.error)
 const admin = kafka.admin({ retry: { retries: 10 } })
 admin.logger().warn('Instantiated admin')
 
-removeListener = admin.on(admin.events.CONNECT, e => console.log(`Admin connect at ${e.timestamp}`))
+removeListener = admin.on(admin.events.CONNECT, (e) =>
+  console.log(`Admin connect at ${e.timestamp}`)
+)
 removeListener()
 
 const runAdmin = async () => {
@@ -173,8 +187,8 @@ const runAdmin = async () => {
     })),
   })
 
-  await admin.fetchTopicMetadata({ topics: ['string'] }).then(metadata => {
-    metadata.topics.forEach(topic => {
+  await admin.fetchTopicMetadata({ topics: ['string'] }).then((metadata) => {
+    metadata.topics.forEach((topic) => {
       console.log(topic.name, topic.partitions)
     })
   })
@@ -209,7 +223,7 @@ const runAdmin = async () => {
     resourcePatternType: ResourcePatternTypes.LITERAL,
   })
   admin.logger().debug('Describe ACls', {
-    resources: describeAcls.resources.map(r => ({
+    resources: describeAcls.resources.map((r) => ({
       resourceType: r.resourceType,
       resourceName: r.resourceName,
       resourcePatternType: r.resourcePatternType,
@@ -247,10 +261,10 @@ const runAdmin = async () => {
     ],
   })
   admin.logger().debug('Delete ACls', {
-    filterResponses: deleteAcls.filterResponses.map(f => ({
+    filterResponses: deleteAcls.filterResponses.map((f) => ({
       errorCode: f.errorCode,
       errorMessage: f.errorMessage,
-      machingAcls: f.matchingAcls.map(m => ({
+      machingAcls: f.matchingAcls.map((m) => ({
         errorCode: m.errorCode,
         errorMessage: m.errorMessage,
         resourceType: m.resourceType,
