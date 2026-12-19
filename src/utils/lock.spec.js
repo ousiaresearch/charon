@@ -7,21 +7,30 @@ describe('Utils > Lock', () => {
   it('allows only one resource at a time', async () => {
     const lock = new Lock({ timeout: 1000 })
     const resource = jest.fn()
-    const callResource = async () => {
-      try {
-        await lock.acquire()
-        resource(Date.now())
-        await sleep(50)
-      } finally {
-        await lock.release()
-      }
-    }
+    const callResource = name => lock.acquire().then(() => resource(name))
+    const first = callResource('first')
+    const second = callResource('second')
+    const third = callResource('third')
+    const settled = Promise.allSettled([first, second, third])
+    const tick = () => new Promise(resolve => setImmediate(resolve))
 
-    await Promise.all([callResource(), callResource(), callResource()])
-    const calls = resource.mock.calls.flat()
-    expect(calls.length).toEqual(3)
-    expect(calls[1] - calls[0]).toBeGreaterThanOrEqual(50)
-    expect(calls[2] - calls[1]).toBeGreaterThanOrEqual(50)
+    try {
+      await first
+      await tick()
+      expect(resource.mock.calls).toEqual([['first']])
+
+      await lock.release()
+      await second
+      await tick()
+      expect(resource.mock.calls).toEqual([['first'], ['second']])
+
+      await lock.release()
+      await third
+      expect(resource.mock.calls).toEqual([['first'], ['second'], ['third']])
+    } finally {
+      await lock.release()
+      await settled
+    }
   })
 
   it('throws an error if the lock cannot be acquired within a period', async () => {
