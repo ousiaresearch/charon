@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-labelledby="title desc">
+  <title id="title">Charon | Apache Kafka for Node.js</title>
+  <desc id="desc">An Ousia Research title plate in dark ink. Three etched paths carry a small signal across a river of contour lines.</desc>
+  <defs>
+    <linearGradient id="field" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#141a25"/><stop offset="1" stop-color="#202a36"/></linearGradient>
+    <pattern id="paper" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M1 1h1m2 4h1" stroke="#d0b984" opacity=".15"/></pattern>
+    <clipPath id="window"><rect x="598" y="49" width="535" height="341"/></clipPath>
+  </defs>
+  <rect width="1200" height="440" fill="#10151d"/>
+  <rect width="1200" height="440" fill="url(#field)"/>
+  <rect width="1200" height="440" fill="url(#paper)"/>
+  <rect x="19" y="19" width="1162" height="402" fill="none" stroke="#aa9568" stroke-opacity=".45"/>
+  <path d="M44 97h486m-486 235h486m53-283v341" stroke="#aa9568" stroke-opacity=".55"/>
+  <g font-family="DejaVu Sans Mono, monospace" font-size="15" letter-spacing="3">
+    <text x="48" y="75" fill="#d1b77b">OUSIA RESEARCH</text>
+    <text x="48" y="298" fill="#cdd0c9">APACHE KAFKA / NODE.JS</text>
+    <text x="48" y="369" fill="#b4b7b3">A KAFKAJS FORK</text>
+    <text x="907" y="75" fill="#d1b77b">THE CROSSING</text>
+  </g>
+  <text x="42" y="242" fill="#f0e8d3" font-family="Liberation Serif, Georgia, serif" font-size="114" letter-spacing="3">Charon</text>
+  <path d="M49 261h84" stroke="#d1b77b" stroke-width="3"/>
+  <g clip-path="url(#window)">
+    <g fill="none" stroke="#929a95" opacity=".32">
+      <path d="M644 390C666 329 616 312 643 259S717 206 708 160s18-63 80-104"/>
+      <path d="M665 405c18-66-28-88-4-139s72-65 64-106 19-65 85-115"/>
+      <path d="M691 405c9-54-28-94-4-137s73-62 65-100 24-76 84-126"/>
+      <path d="M720 410c1-55-35-92-12-132s75-70 69-105 25-76 91-139"/>
+      <path d="M755 418c-5-55-43-97-17-138s76-63 66-105 27-77 97-140"/>
+      <path d="M973 412c-24-57-56-86-49-117s74-65 65-124 47-98 122-139"/>
+      <path d="M1007 413c-22-64-63-84-56-115s80-73 67-127 47-92 116-126"/>
+      <path d="M1037 409c-22-64-66-91-60-113s78-70 67-116 48-89 123-124"/>
+      <path d="M1072 415c-20-56-80-98-69-124s78-63 69-111 40-80 105-106"/>
+    </g>
+    <path d="M598 310c143 13 180-117 289-125 89-7 126-45 246-54M598 341c151 15 202-120 304-130 93-9 136-44 231-50" fill="none" stroke="#b6aa8d" stroke-opacity=".75" stroke-width="1.3"/>
+    <path d="M598 326c145 16 194-120 298-128 82-6 132-39 237-52" fill="none" stroke="#dfbe77" stroke-width="2.4"/>
+    <circle cx="881" cy="201" r="20" fill="#191f27" stroke="#dfbe77" stroke-opacity=".55"/>
+    <path d="M861 201h40m-20-20v40" stroke="#dfbe77" stroke-opacity=".45"/>
+    <circle cx="881" cy="201" r="6" fill="#f8d88f"/>
+    <circle cx="775" cy="265" r="3" fill="#e3cea0"/><circle cx="1032" cy="169" r="3" fill="#e3cea0"/>
+  </g>
+  <path d="M598 390h535m-535-9v9m134-9v9m134-9v9m134-9v9m133-9v9" stroke="#aa9568" stroke-opacity=".5"/>
+</svg>
