@@ -1,5 +1,4 @@
 const Encoder = require('../../../encoder')
-const Decoder = require('../../../decoder')
 const apiKeys = require('../../apiKeys')
 
 describe('ConsumerGroupHeartbeat v0', () => {

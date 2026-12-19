@@ -1,74 +1,66 @@
-# Charon — Kafka Client for Node.js
+# Charon
 
-> **The maintained fork of KafkaJS.** Drop-in replacement. No code changes.
+![Charon, an Apache Kafka client for Node.js by Ousia Research](docs/assets/charon-crossing.svg)
 
-[![CI](https://github.com/ousiaresearch/charon/workflows/CI/badge.svg)](https://github.com/ousiaresearch/charon/actions)
-[![npm](https://img.shields.io/npm/v/@ousiaresearch/kafkajs?label=%40ousiaresearch%2Fkafkajs)](https://www.npmjs.com/package/@ousiaresearch/kafkajs)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4-pink)](https://github.com/sponsors/ousiaresearch)
+Charon is a JavaScript client for Apache Kafka. It forks KafkaJS and keeps its familiar producer, consumer, and admin APIs, without adding mandatory native dependencies. Ousia Research is bringing the project back into active maintenance. The npm package name stays `@ousiaresearch/kafkajs`.
 
-KafkaJS was the standard Kafka client for Node.js — 12 million monthly downloads, pure JavaScript, zero native dependencies. In August 2024, its maintainers [stepped down](https://github.com/tulios/kafkajs/issues/1603). Two years later, no successor emerged.
+[npm package](https://www.npmjs.com/package/@ousiaresearch/kafkajs) · [Releases](https://github.com/ousiaresearch/charon/releases) · [Issues](https://github.com/ousiaresearch/charon/issues) · [Maintenance](MAINTAINING.md)
 
-**Charon is that successor.**
+## Try it against Kafka
 
----
+The package declares Node.js 18 or newer. Use a supported Node.js release for new projects. The version currently tagged `latest` on npm is a **beta**:
 
-## Why this fork exists
-
-The original `tulios/kafkajs` hasn't seen a commit since August 2024. 400+ open issues. 10 open PRs, including bugfixes from weeks ago that no one reviewed. 12.2 million monthly npm downloads — all running unmaintained code.
-
-Three takeover attempts failed. Confluent built an alternative — zero adoption. The community tried community forks — they died. Users stay because they need **pure JavaScript**: no native compilation, no platform-specific binaries, no Docker image bloat.
-
-**Charon picks up where KafkaJS left off.** Same API, same protocol, now actively maintained by Ousia Research.
-
----
-
-## Migration — one line
-
-```diff
-- "kafkajs": "^2.2.4"
-+ "@ousia/kafkajs": "^3.0.0"
+```sh
+npm install @ousiaresearch/kafkajs@3.2.0-beta.0
 ```
 
-```diff
-- const { Kafka } = require('kafkajs')
-+ const { Kafka } = require('@ousia/kafkajs')
+With a Kafka broker running and a topic named `events` already created, save this as `send.cjs` and run `node send.cjs`:
+
+```js
+const { Kafka, Partitioners } = require('@ousiaresearch/kafkajs')
+
+const kafka = new Kafka({
+  clientId: 'charon-demo',
+  brokers: [process.env.KAFKA_BROKER || '127.0.0.1:9092'],
+})
+
+async function send() {
+  const producer = kafka.producer({ createPartitioner: Partitioners.DefaultPartitioner })
+  await producer.connect()
+  try {
+    await producer.send({ topic: 'events', messages: [{ key: 'order-1', value: 'created' }] })
+  } finally {
+    await producer.disconnect()
+  }
+}
+
+send().catch(error => {
+  console.error(error)
+  process.exitCode = 1
+})
 ```
 
-**That's it.** No code changes. No API changes. Same protocol, same behavior. Now with a maintainer.
+## Coming from KafkaJS?
 
----
+Install the scoped package and change the import from `kafkajs` to `@ousiaresearch/kafkajs`. Test your application against a staging broker before swapping it in production. Pay particular attention to authentication, partitioning, and where consumers resume. The fork keeps the KafkaJS API shape, but a beta is not a guarantee of identical behavior.
 
-## What's new in v3.0.0
-
-- **Node >= 18** (was >= 14)
-- **Actively maintained** — PRs reviewed, issues triaged, bugs fixed
-- **GitHub Actions CI** — tested against Node 18, 20, 22 on Kafka 2.4 through latest
-- **KRaft support** — Kafka 3.3+ without ZooKeeper
-- **Modern tooling** — updated dependencies, security audits, dependabot
-- **TypeScript types maintained** — no more stale `.d.ts` files
-
-### Bugs fixed in this release
-
-*(To be populated as we merge fixes)*
-
----
-
-## Sponsors
-
-Charon is maintained by [Ousia Research](https://github.com/ousiaresearch). If your company depends on this library, consider [sponsoring](https://github.com/sponsors/ousiaresearch) to keep it maintained.
-
-| Tier | Price | What you get |
-|------|-------|-------------|
-| Supporter | $5/mo | Name in README, warm feelings |
-| Professional | $25/mo | Priority issue triage, sponsor badge |
-| Enterprise | $100/mo | Email support, SLA on critical bugs |
-| Partner | $500/mo | Dedicated support channel, roadmap input |
-
----
+- [Configuration](docs/Configuration.md) for connections, TLS, and authentication
+- [Producing](docs/Producing.md), [consuming](docs/Consuming.md), and [admin](docs/Admin.md) guides inherited from KafkaJS
+- [Contributing](CONTRIBUTING.md) for local checks and how to report a reproducible issue
 
 ## Credits
 
-Charon is a fork of [KafkaJS](https://github.com/tulios/kafkajs), created by [Túlio Ornelas](https://github.com/tulios) and maintained by [Tommy Brunn](https://github.com/Nevon) and the KafkaJS community. We're grateful for the foundation they built.
+Charon is an independent [MIT-licensed](LICENSE) fork of [KafkaJS](https://github.com/tulios/kafkajs). Thanks to Túlio Ornelas, Tommy Brunn, and the KafkaJS contributors who built the client it starts from.
 
-*"Charon" — the ferryman. Carries your messages across the river.*
+<p align="center">
+  <a href="https://ousiaresearch.xyz">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/ousia-seal-masthead-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./docs/assets/ousia-seal-masthead-light.svg" />
+      <img src="./docs/assets/ousia-seal-masthead-light.svg" alt="Ousia Research — orbital seal with masthead" width="240" />
+    </picture>
+  </a>
+</p>
+<p align="center">
+  <sub>Built by <a href="https://ousiaresearch.xyz">Ousia Research</a> · What we study, we build.</sub>
+</p>

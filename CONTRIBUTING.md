@@ -1,7 +1,7 @@
 # Contributing to Charon
 
-Thanks for helping maintain the Kafka client that 12 million npm users depend
-on.
+Thanks for helping with Charon, Ousia Research's fork of KafkaJS. The
+[maintenance notes](MAINTAINING.md) explain what we test and how we handle releases.
 
 ## Getting started
 
@@ -9,21 +9,21 @@ on.
 # Clone and install
 git clone https://github.com/ousiaresearch/charon.git
 cd charon
-yarn install
+yarn install --frozen-lockfile
 ```
 
 **Requirements:**
-- Node.js >= 18
-- Yarn (package manager)
-- Docker + Docker Compose v2 (for integration tests)
+- Node.js 22 for the same baseline as CI
+- Yarn Classic (1.22.22 in CI)
+- A disposable Kafka broker for the broker smoke; Docker Compose v2 for the legacy fixture files
 
 ## Running tests
 
 ### Unit tests
 
 ```bash
-# Protocol-level tests (fast, no Kafka needed)
-yarn jest --testPathPattern='src/.*\.spec\.js$'
+# The CI protocol and utility suite; no broker needed
+node_modules/.bin/jest --ci --runInBand --no-watchman 'src/(protocol|utils)/'
 ```
 
 ### Lint
@@ -38,7 +38,20 @@ yarn lint
 yarn test:types
 ```
 
-### Integration tests (requires Docker)
+### Broker smoke (disposable local Kafka)
+
+The smoke creates and deletes its own randomly named topic and commits an offset for its own consumer group. Do not point it at a development or production broker you need to keep unchanged.
+
+```bash
+docker run --rm -d --name charon-smoke-kafka -p 127.0.0.1:9092:9092 apache/kafka:3.9.2
+# Wait for Kafka to start, then:
+CHARON_SMOKE_BROKER=127.0.0.1:9092 node scripts/smoke-broker.js
+docker stop charon-smoke-kafka
+```
+
+### Legacy integration fixtures
+
+These exercise additional broker-specific behavior. They are not the current CI baseline; their old Docker images and versions are not necessarily still supported.
 
 ```bash
 # Start Kafka 2.4
