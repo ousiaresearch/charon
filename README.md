@@ -1,10 +1,10 @@
 # Charon
 
-![Charon, an Apache Kafka client for Node.js by Ousia Research](docs/assets/charon-crossing.svg)
+![Charon, an Apache Kafka client for Node.js by Ousia Research](https://raw.githubusercontent.com/ousiaresearch/charon/main/docs/assets/charon-crossing.svg)
 
-Charon is a JavaScript client for Apache Kafka. It forks KafkaJS and keeps its familiar producer, consumer, and admin APIs, without adding mandatory native dependencies. Ousia Research is bringing the project back into active maintenance. The npm package name stays `@ousiaresearch/kafkajs`.
+Charon is a JavaScript client for Apache Kafka. It forks KafkaJS and keeps its familiar producer, consumer, and admin APIs, without adding mandatory native dependencies. Ousia Research maintains Charon. The npm package name stays `@ousiaresearch/kafkajs`.
 
-[npm package](https://www.npmjs.com/package/@ousiaresearch/kafkajs) · [Releases](https://github.com/ousiaresearch/charon/releases) · [Issues](https://github.com/ousiaresearch/charon/issues) · [Maintenance](MAINTAINING.md)
+[npm package](https://www.npmjs.com/package/@ousiaresearch/kafkajs) · [Releases](https://github.com/ousiaresearch/charon/releases) · [Issues](https://github.com/ousiaresearch/charon/issues) · [Maintenance](https://github.com/ousiaresearch/charon/blob/main/MAINTAINING.md)
 
 ## Try it against Kafka
 

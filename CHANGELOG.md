@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## Charon 3.2.0-beta.1 — 2026-12-19
+
+- Correct the ConsumerGroupDescribe v0 request factory so it matches the client’s version lookup.
+- Correct the npm scope in the installation guide. Thanks to @fc-amiggi and @neryuuk for flagging it.
+- Check ordered delivery and committed offsets against Kafka 3.9.2 in CI on Node.js 22.
+
+This is a prerelease. No package rename or migration is required from beta.0. The broker check does not certify every Kafka version or authentication method.
+
 ## [2.2.4] - 2023-02-27
 
 ### Added
