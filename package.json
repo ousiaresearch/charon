@@ -81,6 +81,30 @@
     "uuid": "^3.3.2"
   },
   "dependencies": {},
+  "peerDependencies": {
+    "@aws-crypto/sha256-js": ">=5.0.0",
+    "@aws-sdk/client-sts": "^3.0.0",
+    "@aws-sdk/credential-provider-node": "^3.0.0",
+    "@aws-sdk/credential-providers": "^3.0.0",
+    "@smithy/signature-v4": ">=4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@aws-crypto/sha256-js": {
+      "optional": true
+    },
+    "@aws-sdk/client-sts": {
+      "optional": true
+    },
+    "@aws-sdk/credential-provider-node": {
+      "optional": true
+    },
+    "@aws-sdk/credential-providers": {
+      "optional": true
+    },
+    "@smithy/signature-v4": {
+      "optional": true
+    }
+  },
   "lint-staged": {
     "*.js": [
       "prettier --write",

@@ -86,6 +86,10 @@ type SASLMechanismOptionsMap = {
     secretAccessKey: string
     sessionToken?: string
   }
+  'aws_msk_iam': {
+    region: string
+    roleArn?: string
+  }
   oauthbearer: { oauthBearerProvider: () => Promise<OauthbearerProviderResponse> }
 }
 
